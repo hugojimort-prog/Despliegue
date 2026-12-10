@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PlayGame – Tienda de videojuegos</title>
+<meta name="claude:search" content="Página web de una tienda de videojuegos llamada PlayGame. Muestra una introducción de la tienda, el juego de la semana rebajado, un buscador de juegos por género con desplegables, una sección de ofertas y los datos de contacto. Estilo colorido tipo arcade.">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Rubik:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root,:root[data-theme="light"],:root[data-theme="dark"]{--bg:#1A0B2E;--surface:#24113F;--ink:#F3EAFF;--muted:#B9A6D9;--pink:#FF3CAC;--cyan:#2DE2E6;color-scheme:dark}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1A0B2E}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 50% 0,#3A1466 0,var(--bg) 60%) fixed,var(--bg);color:var(--ink);font:1rem/1.7 Rubik,system-ui,sans-serif}
+h1,h2,h3{font-family:Orbitron,'Trebuchet MS',sans-serif;font-weight:800;line-height:1.15;margin:0 0 1rem;letter-spacing:.04em}
+nav{display:flex;flex-wrap:wrap;gap:.5rem 1.6rem;justify-content:center;padding:1.1rem;font-weight:600;border-bottom:1px solid rgba(45,226,230,.35);box-shadow:0 6px 24px rgba(45,226,230,.12)}
+nav a{color:var(--muted);text-decoration:none;transition:color .2s,text-shadow .2s}nav a:hover{color:var(--cyan);text-shadow:0 0 8px var(--cyan)}
+section{max-width:860px;margin:0 auto;padding:3.5rem 1.25rem}
+h2{font-size:clamp(1.4rem,4.5vw,2rem);color:var(--pink);text-shadow:0 0 6px var(--pink),0 0 18px rgba(255,60,172,.6)}
+h3{color:var(--cyan);text-shadow:0 0 8px rgba(45,226,230,.7)}
+p{margin:.4rem 0;max-width:70ch}
+.hero{text-align:center}.hero p{margin-inline:auto}
+.hero h1{font-size:clamp(2.6rem,11vw,6rem);color:#fff;text-shadow:0 0 6px #fff,0 0 16px var(--pink),0 0 36px var(--pink),0 0 70px var(--pink)}
+.muted{color:var(--muted)}
+.weekly,details,.card{background:var(--surface);border-radius:0;box-shadow:0 12px 30px rgba(0,0,0,.55)}
+.weekly{border:2px solid var(--cyan);padding:1.8rem;box-shadow:0 0 12px rgba(45,226,230,.6),0 0 40px rgba(45,226,230,.2),0 16px 40px rgba(0,0,0,.6)}
+.price{display:inline-block;font-family:Orbitron,sans-serif;font-weight:800;font-size:1.8rem;color:#fff;border:2px solid var(--pink);padding:.3rem 1rem;margin-top:1rem;box-shadow:0 0 14px var(--pink),inset 0 0 12px rgba(255,60,172,.5);text-shadow:0 0 8px var(--pink)}
+.price s{font-size:1rem;opacity:.6;margin-left:.6rem}
+details{border:1px solid rgba(255,60,172,.5);margin:.9rem 0;transition:box-shadow .2s}
+details[open],details:hover{box-shadow:0 0 14px rgba(255,60,172,.55),0 12px 30px rgba(0,0,0,.55)}
+summary{cursor:pointer;padding:1rem 1.3rem;font-family:Orbitron,sans-serif;font-weight:600;font-size:1.05rem;letter-spacing:.05em}
+details[open] summary{color:var(--pink);border-bottom:1px solid rgba(255,60,172,.35)}
+ul{list-style:none;margin:0;padding:.6rem 1.3rem}
+li{padding:.6rem 0;border-bottom:1px solid rgba(185,166,217,.15)}li:last-child{border:0}li b{display:block;color:var(--cyan)}
+.offer{display:grid;gap:1rem}
+.card{border:1px solid rgba(45,226,230,.35);border-left:4px solid var(--cyan);padding:1.1rem 1.3rem}
+.card b{font-size:1.1rem}.tag{color:var(--pink);font-weight:600;white-space:nowrap;text-shadow:0 0 8px var(--pink)}
+.contact a{color:var(--cyan);font-weight:600;text-shadow:0 0 6px rgba(45,226,230,.7)}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+footer{text-align:center;padding:2rem;color:var(--muted);font-size:.9rem;border-top:1px solid rgba(255,60,172,.3)}
+</style>
+</head>
+<body>
+<nav><a href="#inicio">Inicio</a><a href="#semanal">Juego semanal</a><a href="#generos">Géneros</a><a href="#ofertas">Ofertas</a><a href="#contacto">Contacto</a></nav>
+
+<section id="inicio" class="hero">
+<h1>PlayGame</h1>
+<p>Somos una tienda de videojuegos independiente abierta desde 2012. Vendemos juegos nuevos y de segunda mano para todas las consolas y PC, organizamos torneos los sábados y tenemos zona de pruebas para que juegues antes de comprar.</p>
+<p class="muted">Calle de los Pixeles 27, Madrid · Lunes a sábado de 10:00 a 21:00</p>
+</section>
+
+<section id="semanal">
+<h2>Juego de la semana</h2>
+<div class="weekly">
+<h3>Ecos de Nébula</h3>
+<p class="muted">Aventura espacial · PC, PS5, Xbox, Switch</p>
+<p>Despiertas sola en una estación orbital abandonada con la memoria borrada. Explora sus módulos, repara la nave de escape y descubre por qué la tripulación desapareció escuchando los ecos de radio que todavía flotan en el sistema. Cada decisión cambia el final.</p>
+<span class="price">2,99 €<s>24,99 €</s></span>
+</div>
+</section>
+
+<section id="generos">
+<h2>Busca por género</h2>
+<details><summary>Acción</summary><ul>
+<li><b>Furia de Acero</b>Un mercenario con brazo robótico se abre paso por una ciudad tomada por drones.</li>
+<li><b>Código Rojo: Asalto</b>Shooter por equipos donde rescatas rehenes en rascacielos en llamas.</li>
+<li><b>Ninja Neón</b>Combates frenéticos sobre los tejados de un Tokio futurista.</li>
+<li><b>Último Bastión</b>Defiende la última fortaleza humana contra oleadas de máquinas.</li>
+<li><b>Velocidad Letal</b>Persecuciones a toda velocidad con armas montadas en tu coche.</li>
+</ul></details>
+<details><summary>Terror</summary><ul>
+<li><b>La Casa del Sótano Azul</b>Heredas una casa cuyo sótano cambia de forma cada noche.</li>
+<li><b>Susurros en la Niebla</b>Un pueblo pesquero donde nadie habla y algo te sigue en la bruma.</li>
+<li><b>Hospital San Olvido</b>Sobrevive una noche en un hospital cerrado hace cuarenta años.</li>
+<li><b>El Muñeco de la Feria</b>Un muñeco de feria aparece cada vez más cerca de tu cama.</li>
+<li><b>Frecuencia 13</b>Una radio antigua capta voces de personas que aún no han muerto.</li>
+</ul></details>
+<details><summary>Aventuras</summary><ul>
+<li><b>Las Islas de Coral</b>Navega entre islas perdidas buscando el mapa de un pirata legendario.</li>
+<li><b>El Bosque de los Mil Ojos</b>Una niña y su zorro cruzan un bosque mágico lleno de acertijos.</li>
+<li><b>Expedición Ártica</b>Sobrevive al hielo mientras buscas una ciudad enterrada.</li>
+<li><b>La Torre del Reloj</b>Viaja en el tiempo subiendo los pisos de una torre encantada.</li>
+<li><b>Ruta Dorada</b>Recorre un desierto en globo aerostático comerciando con nómadas.</li>
+</ul></details>
+<details><summary>Deportes</summary><ul>
+<li><b>Fútbol Callejero 26</b>Partidos de cinco contra cinco en plazas y azoteas.</li>
+<li><b>Skate Infinito</b>Crea trucos imposibles en un mundo abierto para patinar.</li>
+<li><b>Basket Leyendas</b>Arma tu equipo de estrellas y gana la liga mundial.</li>
+<li><b>Tenis Extremo</b>Tenis con raquetas de energía y pistas cambiantes.</li>
+<li><b>Rally Montaña</b>Carreras por caminos de barro, nieve y roca.</li>
+</ul></details>
+</section>
+
+<section id="ofertas">
+<h2>Ofertas</h2>
+<div class="offer">
+<div class="card"><b>Anotop at</b> <span class="tag">−50 %</span><p>Un misterioso viajero recorre un mundo al revés donde todo se lee de derecha a izquierda, y solo resolviendo palíndromos podrá volver a casa.</p></div>
+<div class="card"><b>Tung Tung el palo mágico que habla</b> <span class="tag">−40 %</span><p>Acompaña a Tung Tung, un palo parlanchín con poderes, en una aventura cómica para rescatar el bosque de un leñador malvado.</p></div>
+<div class="card"><b>AvaloX la secuela</b> <span class="tag">−35 %</span><p>Vuelve AvaloX con nuevos mundos, más jefes y un modo cooperativo para enfrentarte junto a un amigo a la invasión del imperio oscuro.</p></div>
+<div class="card"><b>Tralalero Tralala el tiburón con zapas flipantes</b> <span class="tag">−60 %</span><p>Un tiburón con zapatillas deportivas corre, salta y patina por la playa en un juego de plataformas a toda velocidad.</p></div>
+<div class="card"><b>Ivan y se fueron</b> <span class="tag">−45 %</span><p>Iván despierta y todos sus amigos se han ido sin avisar. Sigue sus pistas por la ciudad en esta aventura llena de humor y misterio.</p></div>
+</div>
+</section>
+
+<section id="contacto" class="contact">
+<h2>Contacto</h2>
+<p>Teléfono: <a href="tel:+34912345678">+34 912 345 678</a></p>
+<p>Correo: <a href="mailto:hola@playgame-tienda.es">hola@playgame-tienda.es</a></p>
+<p>Instagram: <a href="#contacto">@playgame_store</a></p>
+</section>
+
+<footer>© 2026 PlayGame · Tienda de videojuegos</footer>
+</body>
+</html>
